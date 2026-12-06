@@ -74,12 +74,12 @@ Run when `--design`, or the issue has label `needs-design`. If neither, but the 
 
 ## Step 4 — Plan
 
-Spawn `issue-planner`. `PLAN_BLOCKED` → read the Open questions in `$RUN/plan.md`, ask the user, append the answers as an issue comment, re-spawn a fresh planner.
+Spawn `issue-planner` — it plans the smallest diff that meets the ACs (ponytail ladder, `### Skipped (YAGNI)` section). `PLAN_BLOCKED` → read the Open questions in `$RUN/plan.md`, ask the user, append the answers as an issue comment, re-spawn a fresh planner.
 
 ## Step 5 — Implement → review/validate loop
 
 1. Spawn `issue-implementer` (first run). **Keep its agent ID** — fixes resume the same implementer (its context isn't the one that needs isolating). `IMPL_BLOCKED` → surface to user.
-2. Round `k` (start 1): spawn **`issue-reviewer` and `issue-validator` in parallel, both fresh**, with `BASE`, `RUN`, `k`. Never pass them the implementer's reply, the plan's rationale, previous rounds' reports, or `disputed.md`.
+2. Round `k` (start 1): spawn **`issue-reviewer` (runs `ponytail:ponytail-review`; lean findings are blocking) and `issue-validator` in parallel, both fresh**, with `BASE`, `RUN`, `k`. Never pass them the implementer's reply, the plan's rationale, previous rounds' reports, or `disputed.md`.
 3. Both `PASS` → Step 6.
 4. Any `FAIL` → merge blocking findings into `$RUN/round-k/findings.md` (copy lines verbatim, prefix with source). Resume the implementer via `SendMessage` (load with `ToolSearch select:SendMessage` if deferred) with that path. Then round `k+1` with **new** reviewer + validator.
 5. After round 3 still failing, or the same finding disputed twice → stop, show the user the open findings and `disputed.md`, ask how to proceed.

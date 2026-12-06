@@ -37,6 +37,14 @@ npx skills update                                       # later
 
 **Manually:** copy a folder from `skills/` into your agent's skills directory (e.g. `~/.claude/skills/`).
 
+## Dev workflow plugin (`kombine-dev`)
+
+Separate plugin, not needed to use Kombine. `implement-issue` takes a GitHub issue to a PR: optional 3-variant design pick, a planning agent, an implementation agent, then a reviewer and a validator that start from fresh context every round, so they aren't primed by the implementer. Findings loop back to the implementer (max 3 rounds), then it opens the PR. Repo-specific commands live in `.implement-issue.md`, generated on first run.
+
+```
+/plugin install kombine-dev@kombine
+```
+
 ## Requirements
 
 Only `curl`, which macOS and Linux include. If `jq` is installed, the agent uses it to keep large responses short.

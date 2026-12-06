@@ -10,6 +10,11 @@
       "name": "kombine",
       "source": "./",
       "description": "Read and manage your Kombine tasks, sessions, goals and stats through the API with a personal access token"
+    },
+    {
+      "name": "kombine-dev",
+      "source": "./dev",
+      "description": "Issue-to-PR workflow with design variants, planning, and independent review + validation agents"
     }
   ]
 }

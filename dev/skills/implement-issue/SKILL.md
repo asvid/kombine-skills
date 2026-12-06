@@ -70,7 +70,7 @@ Run when `--design`, or the issue has label `needs-design`. If neither, but the 
 1. Spawn **3 `issue-designer` agents in parallel** (one message, three Agent calls), mode `variant`, letters A/B/C, each with a different direction — pick three that genuinely differ for this issue (e.g. *minimal / reuse existing components*, *information-dense*, *bold / new interaction pattern*). Pass the `## Design` section text.
 2. Read the three `variant-*.md` files. `AskUserQuestion`: one option per variant, label = title, description = idea + tradeoffs + url, `preview` = the ASCII sketch. "Other" lets the user ask for changes → resume that designer (SendMessage) with the feedback, re-ask.
 3. Spawn one fresh `issue-designer`, mode `promote`, with the chosen variant file. Then apply the repo's **after promote** step yourself (e.g. `pull-design` step 2 into the hub — show the diff, don't commit hub changes).
-4. Update the issue: append a `## Design` section (chosen artifact URL, design-source paths, one-line summary of the variant), remove `needs-design`, add `has-design` (create labels if missing). If the issue body lists companion issues in other repos that have UI, add the same `## Design` section there.
+4. Update the issue: append a `## Design` section (chosen artifact URL, design-source paths, one-line summary of the variant), remove `needs-design`, add `has-design` (create labels if missing). If the issue body or comments list companion issues in other repos that have UI, add the same `## Design` section there (those then skip their own design phase).
 
 ## Step 4 — Plan
 

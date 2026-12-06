@@ -1,7 +1,7 @@
 {
   "name": "kombine-dev",
   "displayName": "Kombine dev workflow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Issue-to-PR workflow: optional 3-variant design pick, planning, implementation, then independent review and validation by fresh agents in a fix loop",
   "author": { "name": "Adam Świderski", "url": "https://kombine.dev" },
   "homepage": "https://github.com/asvid/kombine-skills",
